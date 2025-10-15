@@ -20,11 +20,12 @@ export default function Home() {
 
   return (
     <div className="w-screen h-screen">
-      <h1 className="px-5 text-5xl font-serif">Cipher converter</h1>
+      <h1 className="px-5 text-5xl pt-3">Cipher converter</h1>
       <form onSubmit={handleEncrypt}>
         <div className="flex py-10 gap-10 justify-around flex-wrap">
-          <h2 className="px-5 text-center text-3xl font-serif">PlayFair Cipher</h2>
-          <div>
+          <h2 className="px-5 text-center text-3xl">PlayFair Cipher</h2>
+          <div className="flex justify-center items-center">
+            <label className="px-5 text-lg font-medium">Enter Key:</label><br />
             <input type="text" className="px-5 py-2 p-2 border border-gray-300 rounded-md focus-within:outline-none" placeholder="Enter Key" onChange={(e) => setKey(e.target.value)} required />
           </div>
         </div>
