@@ -19,10 +19,11 @@ export default function Home() {
   }
 
   return (
-    <div className="w-screen h-screen">
-      <h1 className="px-5 text-5xl pt-3">Cipher converter</h1>
-      <form onSubmit={handleEncrypt}>
-        <div className="flex py-10 gap-10 justify-around flex-wrap">
+    <div className="w-screen h-screen font-inter overflow-auto">
+      <h1 className="p-3 text-4xl bg-teal-700/80  w-max mt-2 mx-5 rounded-md text-white">Cipher converter</h1>
+      <div className="pb-30">
+        <form onSubmit={handleEncrypt}>
+        <div className="flex py-5 pt-8 gap-10 justify-around flex-wrap">
           <h2 className="px-5 text-center text-3xl">PlayFair Cipher</h2>
           <div className="flex justify-center items-center">
             <label className="px-5 text-lg font-medium">Enter Key:</label><br />
@@ -30,7 +31,7 @@ export default function Home() {
           </div>
         </div>
         <div className="flex justify-center gap-20 md:px-20 flex-wrap lg:flex-nowrap p-5">
-          <div className="w-full min-h-[400px]">
+          <div className="w-full min-h-[300px]">
             <div className="flex justify-end h-10 my-2">
               <button onClick={() => clearResult()} className="cursor-pointer text-red-500 bg-red-100/80 p-2 rounded-md shadow-md">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-trash" viewBox="0 0 16 16">
@@ -40,25 +41,26 @@ export default function Home() {
               </button>
             </div>
             <textarea
-              className="p-5 w-full h-full border bg-white border-gray-300 rounded-md resize-none focus-within:outline-none"
+              className="p-5 shadow-md w-full h-full border bg-white border-gray-300 rounded-md resize-none focus-within:outline-none"
               placeholder="Enter text here..."
               value={plainText}
               onChange={(e) => setPlainText(e.target.value)}
             ></textarea>
             <div className="my-4 w-full flex justify-end">
-              <button className="bg-teal-700/80 cursor-pointer text-white px-5 py-2 rounded-[10px] shadow-lg hover:bg-teal-700/85">
+              <button className="bg-teal-700/80 cursor-pointer text-white px-5 py-2 rounded-[5px] shadow-lg hover:bg-teal-700/85">
                 Encrypt
               </button>
             </div>
           </div>
-          <div className="w-full min-h-[400px]">
+          <div className="w-full min-h-[300px]">
             <div className="flex justify-end h-10 my-2">
             </div>
-            <div className="p-5 w-full h-full bg-white border rounded-md border-gray-300" style={{ display: cipherText ? 'block' : 'flex', justifyContent: cipherText ? 'start' : 'center', alignItems: cipherText ? 'start' : 'center', whiteSpace: 'pre-wrap' }}>{cipherText ? cipherText : "Write A secret Message to encrypt"}</div>
+            <div className="p-5 shadow-md w-full h-full bg-white border rounded-md border-gray-300" style={{ display: cipherText ? 'block' : 'flex', background: cipherText ? 'white' : '#E8E9EB', justifyContent: cipherText ? 'start' : 'center', alignItems: cipherText ? 'start' : 'center', whiteSpace: 'pre-wrap' }}>{cipherText ? cipherText : "Write A secret Message to encrypt"}</div>
           </div>
         </div>
       </form>
-
+      </div>
+      
     </div>
   );
 }
